@@ -55,13 +55,86 @@ img {
   outline-offset: 3px;
 }
 
+/* ---------- entrance animations (see reveal.directive.ts) ---------- */
+$ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+.reveal {
+  transition:
+    opacity 0.8s $ease-out,
+    transform 0.9s $ease-out,
+    clip-path 1.2s $ease-in-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+.reveal-zoom {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.reveal-wipe {
+  clip-path: inset(0 0 100% 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-wipe.is-visible {
+  clip-path: inset(-40px);
+}
+
+/* headings whose words slide up one after another */
+.reveal-split .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  margin-right: 0.26em;
+
+  > span {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 0.9s $ease-out;
+    transition-delay: calc(var(--i, 0) * 70ms + var(--reveal-delay, 0ms));
+  }
+}
+
+.reveal-split.is-visible .w > span {
+  transform: none;
+}
+
+/* 3D tilt toward the pointer (see tilt.directive.ts) */
+.tilt {
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+/* Respect reduced motion, unless `?motion` forced animations on. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not(.force-motion) {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  html:not(.force-motion) *,
+  html:not(.force-motion) *::before,
+  html:not(.force-motion) *::after {
     transition: none !important;
     animation: none !important;
   }

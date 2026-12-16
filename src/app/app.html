@@ -1,4 +1,6 @@
-<header class="topbar">
+<div class="progress" aria-hidden="true"><span #progress></span></div>
+
+<header class="topbar" [class.scrolled]="scrolled()">
   <a class="brand" href="#top">AID</a>
   <button
     class="menu-toggle"
@@ -12,7 +14,13 @@
   </button>
   <nav id="main-nav" [class.open]="menuOpen()">
     @for (item of nav; track item.id) {
-      <a [href]="'#' + item.id" (click)="menuOpen.set(false)">{{ item.label }}</a>
+      <a
+        [href]="'#' + item.id"
+        [class.active]="activeSection() === item.id"
+        [attr.aria-current]="activeSection() === item.id ? 'true' : null"
+        (click)="menuOpen.set(false)"
+        >{{ item.label }}</a
+      >
     }
   </nav>
 </header>
@@ -20,8 +28,13 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero dark">
+    <div class="blobs" aria-hidden="true">
+      <span class="blob blob-gold" appParallax="-0.25"></span>
+      <span class="blob blob-red" appParallax="0.18"></span>
+      <span class="blob blob-sky" appParallax="-0.1"></span>
+    </div>
     <div class="wrap hero-grid">
-      <div class="hero-copy">
+      <div class="hero-copy" appParallax="0.12" parallaxFade>
         <p class="eyebrow">{{ hero.eyebrow }}</p>
         <h1>
           @for (line of hero.title; track line) {
@@ -33,7 +46,7 @@
         <p class="meta">{{ hero.meta }}</p>
         <a class="cta" href="#problema">Scopri il progetto</a>
       </div>
-      <figure class="hero-art">
+      <figure class="hero-art" appParallax="-0.08">
         <img
           src="images/room-chair.webp"
           alt="Illustrazione di una stanza classica con una poltrona blu accanto a una finestra ad arco"
@@ -42,21 +55,39 @@
         />
       </figure>
     </div>
+    <a class="scroll-cue" href="#problema" aria-label="Scorri alla sezione successiva">
+      <span></span>
+    </a>
   </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" appParallax="-0.6" parallaxAxis="x">
+      @for (n of [0, 1, 2]; track n) {
+        @for (word of marquee; track word) {
+          <span class="m-word">{{ word }}</span><span class="m-dot">✦</span>
+        }
+      }
+    </div>
+  </div>
 
   <!-- 01 PROBLEMA -->
   <section id="problema" class="section">
     <div class="wrap">
-      <div class="section-head" appReveal>
+      <div class="section-head" appReveal="left">
         <p class="eyebrow">{{ problem.eyebrow }}</p>
         <span class="head-line"></span>
       </div>
       <div class="problem-grid">
         <div>
-          <h2 appReveal>{{ problem.title }}</h2>
+          <h2 appReveal="split" [attr.aria-label]="problem.title">
+            @for (w of words(problem.title); track $index) {
+              <span class="w" aria-hidden="true"><span [style.--i]="$index">{{ w }}</span></span>
+            }
+          </h2>
           <div class="targets">
-            @for (t of problem.targets; track t.title) {
-              <article class="target" appReveal>
+            @for (t of problem.targets; track t.title; let i = $index) {
+              <article class="target" appReveal revealDelay="{{ i * 140 }}">
                 <span class="icon" aria-hidden="true">
                   @switch (t.icon) {
                     @case ('person') {
@@ -75,19 +106,22 @@
               </article>
             }
           </div>
-          <p class="note">{{ problem.note }}</p>
+          <p class="note" appReveal>{{ problem.note }}</p>
         </div>
         <aside class="problem-side">
-          <img
-            src="images/floorplan-collage.webp"
-            alt="Collage con planimetria quotata, render di un open space arredato e campioni di colore"
-            width="1055"
-            height="1266"
-            loading="lazy"
-            appReveal
-          />
-          <div class="highlight" appReveal>
-            <p class="figure">{{ problem.highlight.figure }}</p>
+          <div class="collage" appReveal="wipe">
+            <div appTilt>
+              <img
+                src="images/floorplan-collage.webp"
+                alt="Collage con planimetria quotata, render di un open space arredato e campioni di colore"
+                width="1055"
+                height="1266"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="highlight" appReveal="right">
+            <p class="figure"><span appCountUp="3">3</span> Target</p>
             <p class="hl-title">{{ problem.highlight.title }}</p>
             <p>{{ problem.highlight.text }}</p>
           </div>
@@ -99,21 +133,25 @@
   <!-- 02 FLUSSO -->
   <section id="flusso" class="section">
     <div class="wrap">
-      <div class="section-head" appReveal>
+      <div class="section-head" appReveal="left">
         <p class="eyebrow">{{ flow.eyebrow }}</p>
         <span class="head-line"></span>
       </div>
-      <h2 appReveal>{{ flow.title }}</h2>
+      <h2 appReveal="split" [attr.aria-label]="flow.title">
+        @for (w of words(flow.title); track $index) {
+          <span class="w" aria-hidden="true"><span [style.--i]="$index">{{ w }}</span></span>
+        }
+      </h2>
       <ol class="steps">
-        @for (s of flow.steps; track s.label) {
-          <li class="step" appReveal>
+        @for (s of flow.steps; track s.label; let i = $index) {
+          <li class="step" appReveal="left" revealDelay="{{ i * 180 }}">
             <span class="chevron" [class]="'tone-' + s.tone">{{ s.label }}</span>
             <h3>{{ s.title }}</h3>
             <p>{{ s.text }}</p>
           </li>
         }
       </ol>
-      <p class="constraint" appReveal>
+      <p class="constraint" appReveal="zoom">
         <strong>Vincolo tecnico cruciale:</strong> {{ flow.constraint }}
       </p>
     </div>
@@ -122,24 +160,26 @@
   <!-- CONCEPT VIDEO -->
   <section id="concept" class="section showcase">
     <div class="wrap showcase-grid">
-      <div class="showcase-copy" appReveal>
+      <div class="showcase-copy" appReveal="left">
         <p class="eyebrow">{{ showcase.eyebrow }}</p>
         <h2>{{ showcase.title }}</h2>
         <p>{{ showcase.text }}</p>
       </div>
-      <figure class="showcase-frame" appReveal>
-        <video
-          appAutoplayVisible
-          [src]="showcase.video"
-          [poster]="showcase.poster"
-          [attr.aria-label]="showcase.label"
-          width="1280"
-          height="720"
-          muted
-          loop
-          playsinline
-          preload="none"
-        ></video>
+      <figure class="showcase-figure" appReveal="zoom">
+        <div class="showcase-frame" appTilt>
+          <video
+            appAutoplayVisible
+            [src]="showcase.video"
+            [poster]="showcase.poster"
+            [attr.aria-label]="showcase.label"
+            width="1280"
+            height="720"
+            muted
+            loop
+            playsinline
+            preload="none"
+          ></video>
+        </div>
       </figure>
     </div>
   </section>
@@ -153,13 +193,13 @@
           <span class="head-line"></span>
         </div>
         <h2>{{ business.title }}</h2>
-        @for (b of business.blocks; track b.label) {
-          <div class="block">
+        @for (b of business.blocks; track b.label; let i = $index) {
+          <div class="block" appReveal="left" revealDelay="{{ 150 + i * 140 }}">
             <h3>{{ b.label }}</h3>
             <p>{{ b.text }}</p>
           </div>
         }
-        <table class="compare">
+        <table class="compare" appReveal>
           <caption>Confronto sintetico</caption>
           <thead>
             <tr>
@@ -182,14 +222,18 @@
         </table>
         <p class="sources">{{ business.sources }}</p>
       </div>
-      <figure class="business-art" appReveal>
-        <img
-          src="images/isometric-room.webp"
-          alt="Soggiorno isometrico arredato con divano ocra, poltrona rossa e campioni di tessuto"
-          width="1152"
-          height="1536"
-          loading="lazy"
-        />
+      <figure class="business-art" appParallax="-0.12">
+        <div appReveal="zoom">
+          <div appTilt>
+            <img
+              src="images/isometric-room.webp"
+              alt="Soggiorno isometrico arredato con divano ocra, poltrona rossa e campioni di tessuto"
+              width="1152"
+              height="1536"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -197,14 +241,18 @@
   <!-- 04 ROADMAP -->
   <section id="roadmap" class="section">
     <div class="wrap">
-      <div class="section-head" appReveal>
+      <div class="section-head" appReveal="left">
         <p class="eyebrow">{{ roadmap.eyebrow }}</p>
         <span class="head-line"></span>
       </div>
-      <h2 appReveal>{{ roadmap.title }}</h2>
-      <div class="phases">
+      <h2 appReveal="split" [attr.aria-label]="roadmap.title">
+        @for (w of words(roadmap.title); track $index) {
+          <span class="w" aria-hidden="true"><span [style.--i]="$index">{{ w }}</span></span>
+        }
+      </h2>
+      <div class="phases" appReveal="line">
         @for (p of roadmap.phases; track p.phase; let i = $index) {
-          <article class="phase" appReveal>
+          <article class="phase" appReveal revealDelay="{{ 300 + i * 350 }}">
             <span class="dot" aria-hidden="true">{{ i + 1 }}</span>
             <p class="phase-label">{{ p.phase }}</p>
             <h3>{{ p.title }}</h3>
@@ -213,7 +261,7 @@
         }
       </div>
 
-      <div class="discussion" appReveal>
+      <div class="discussion" appReveal="zoom">
         <div>
           <h3>{{ roadmap.question.title }}</h3>
           <div class="options" role="radiogroup" aria-label="Ipotesi da testare per prima">

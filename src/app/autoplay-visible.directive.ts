@@ -1,4 +1,5 @@
 import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { motionAllowed } from './motion';
 
 /**
  * Plays a muted, looping <video> only while it is on screen and pauses it
@@ -14,10 +15,7 @@ export class AutoplayVisibleDirective implements OnInit, OnDestroy {
     const video = this.el.nativeElement as HTMLVideoElement;
     video.muted = true; // required for autoplay in every browser
 
-    const reducedMotion =
-      typeof matchMedia !== 'undefined' &&
-      matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (!motionAllowed() || typeof IntersectionObserver === 'undefined') {
       video.controls = true;
       return;
     }
