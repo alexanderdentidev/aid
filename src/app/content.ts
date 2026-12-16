@@ -25,6 +25,7 @@ export interface Phase {
 export const NAV = [
   { id: 'problema', label: 'Problema' },
   { id: 'flusso', label: 'Flusso' },
+  { id: 'concept', label: 'Concept' },
   { id: 'business', label: 'Business' },
   { id: 'roadmap', label: 'Roadmap' },
 ];
@@ -89,6 +90,16 @@ export const FLOW = {
   ] as Step[],
   constraint:
     'la coerenza dimensionale tra foto, planimetrie e ingombri reali è un requisito critico da validare sistematicamente, non una garanzia automatica.',
+};
+
+export const SHOWCASE = {
+  eyebrow: 'Il concept in movimento',
+  title: 'Dalla mappa alla stanza arredata',
+  text: "Si sceglie l'immobile, si esplorano gli ambienti vuoti e AID li trasforma in spazi arredati con prodotti reali.",
+  video: 'video/aid-concept.mp4',
+  poster: 'video/aid-concept-poster.webp',
+  label:
+    "Animazione: un immobile selezionato su una mappa, le sue stanze vuote e poi un soggiorno che si arreda con divano, tappeto e mobile TV.",
 };
 
 export const BUSINESS = {

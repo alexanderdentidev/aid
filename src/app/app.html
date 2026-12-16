@@ -119,6 +119,31 @@
     </div>
   </section>
 
+  <!-- CONCEPT VIDEO -->
+  <section id="concept" class="section showcase">
+    <div class="wrap showcase-grid">
+      <div class="showcase-copy" appReveal>
+        <p class="eyebrow">{{ showcase.eyebrow }}</p>
+        <h2>{{ showcase.title }}</h2>
+        <p>{{ showcase.text }}</p>
+      </div>
+      <figure class="showcase-frame" appReveal>
+        <video
+          appAutoplayVisible
+          [src]="showcase.video"
+          [poster]="showcase.poster"
+          [attr.aria-label]="showcase.label"
+          width="1280"
+          height="720"
+          muted
+          loop
+          playsinline
+          preload="none"
+        ></video>
+      </figure>
+    </div>
+  </section>
+
   <!-- 03 BUSINESS -->
   <section id="business" class="section dark business">
     <div class="wrap business-grid">

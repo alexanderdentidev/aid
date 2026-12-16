@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { BUSINESS, FLOW, HERO, NAV, PROBLEM, ROADMAP } from './content';
+import { AutoplayVisibleDirective } from './autoplay-visible.directive';
+import { BUSINESS, FLOW, HERO, NAV, PROBLEM, ROADMAP, SHOWCASE } from './content';
 import { RevealDirective } from './reveal.directive';
 
 const VOTE_KEY = 'aid-portfolio-vote';
 
 @Component({
   selector: 'app-root',
-  imports: [RevealDirective],
+  imports: [RevealDirective, AutoplayVisibleDirective],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -15,6 +16,7 @@ export class App {
   protected readonly hero = HERO;
   protected readonly problem = PROBLEM;
   protected readonly flow = FLOW;
+  protected readonly showcase = SHOWCASE;
   protected readonly business = BUSINESS;
   protected readonly roadmap = ROADMAP;
   protected readonly year = new Date().getFullYear();
